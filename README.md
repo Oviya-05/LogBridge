@@ -4,7 +4,6 @@
 
 LogBridge converts shipment records that arrive in different client formats (CSV / JSON, different column names, units, date formats and city spellings) into one canonical 10-field schema. Deterministic rules handle everything they can with confidence. Only uncertain records are escalated to a large language model, and anything unsafe goes to a human reviewer.
 
-> Paper: *LogBridge: Confidence-Gated Hybrid Rule–LLM Normalization of Heterogeneous Logistics Shipment Data*, Oviya K P, Latha R, Kanagamalliga S (Department of Electronics and Communication Engineering, Saveetha Engineering College, Chennai).
 
 ---
 ## Why
