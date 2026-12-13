@@ -4,6 +4,7 @@
 
 LogBridge converts shipment records that arrive in different client formats (CSV / JSON, different column names, units, date formats and city spellings) into one canonical 10-field schema. Deterministic rules handle everything they can with confidence. Only uncertain records are escalated to a large language model, and anything unsafe goes to a human reviewer.
 
+> Paper: *LogBridge: Confidence-Gated Hybrid Rule–LLM Normalization of Heterogeneous Logistics Shipment Data*, Oviya K P, Latha R, Kanagamalliga S (Department of Electronics and Communication Engineering, Saveetha Engineering College, Chennai).
 
 ---
 ## Why
@@ -20,8 +21,7 @@ flowchart TD
     D -->|"missing required field / duplicate ID"| R["Reject"]
     D -->|"every field confidence >= 0.80"| E["Accept / Auto-fix / Flag"]
     D -->|"any field confidence < 0.80"| F["Tier 2: LLM resolution<br/>(Groq, schema-validated JSON)"]
-    F --> G["Deterministic post-check of the LLM answer"]
-    G --> H["Accept / Auto-fix / Flag / Reject"]
+    F --> H["Accept / Auto-fix / Flag / Reject"]
     E --> I["Canonical records + decision reason"]
     H --> I
 ```
@@ -65,7 +65,7 @@ Every decision carries a short, human-readable reason (field, action, confidence
 - **LLM calls per 100 records:** Hybrid 0 / 10 / 16 (10% / 30% / 50% noise) versus 100 for LLM-only.
 - **Safety:** no unsafe accepts and no wrong auto-fixes in any 100-record partition.
 - **Threshold sweep** (2,000-record validation set, rules-only): at τ = 0.35 pound-converted weights are accepted without escalation and cause 48 unsafe accepts; τ = 0.80 gives 93.2% accuracy with 9.6% of records escalated.
-- **Held-out set** (1,000 records, 50% noise, four unseen error types, rules-only): 66.2% decision accuracy, 47.5% escalated, and 25 wrong auto-fixes, all from decimal-comma weights such as `250,0 kg`. See *Changes in v1.1*.
+- **Held-out set** (1,000 records, 50% noise, four unseen error types, rules-only): 66.2% decision accuracy, 47.5% escalated, and 25 wrong auto-fixes, all from decimal-comma weights such as `250,0 kg`. The paper identifies this as a simple parser fix; see *Follow-up work*.
 
 The sample sizes are small and the data is synthetic, so the intervals are wide; see *Limitations*.
 
@@ -96,7 +96,7 @@ python pipeline.py     # run the cascade on the "noise30" dataset
 python evaluator.py    # decision accuracy and tier split
 ```
 
-A run in which no record needs the LLM does not require an API key. LLM answers are cached in `results/llm_cache.json`, so replays are fast and free.
+The LLM answers used for the benchmark replays are stored in `results/llm_cache.json`, so replays do not call the API again.
 
 ## Repository structure
 
@@ -106,7 +106,7 @@ A run in which no record needs the LLM does not require an API key. LLM answers 
 | `parsers.py` | CSV / JSON ingestion into a common envelope |
 | `mapper.py` | Header mapping, value parsing and confidence scoring |
 | `tier1.py` | Deterministic rule checker and the τ gate |
-| `tier2_llm.py` | Groq LLM resolver: Pydantic-validated JSON, retries, model failover, response cache, post-check |
+| `tier2_llm.py` | Groq LLM resolver: Pydantic-validated JSON, retries with back-off, model failover |
 | `pipeline.py` | Connects ingestion, Tier 1 and Tier 2 |
 | `generator.py` | Synthetic LogiShip-HX data generator with ground-truth labels |
 | `evaluator.py` | Decision accuracy and tier split |
@@ -118,26 +118,20 @@ A run in which no record needs the LLM does not require an API key. LLM answers 
 
 - **Deterministic first.** Exact headers, known aliases and unambiguous cleaning never reach a model.
 - **Escalate on uncertainty, not on every record.** A single field below τ sends the record to Tier 2.
-- **The LLM output is validated twice:** Pydantic checks the JSON structure, then a deterministic post-check re-applies the schema rules (ranges, allowed values, city master list, date format, date order) and downgrades a bad `accept` / `auto_fix` to `flag`.
-- **Unit conversions are never applied silently.** A pound-to-kilogram conversion always goes to a human.
+- **Structured LLM output.** The model must return JSON with a decision, corrected values and a one-line reason, validated with Pydantic; an invalid answer falls back to `flag`.
+- **Unit conversions go to a human.** The prompt instructs the model to flag pound-to-kilogram conversions instead of applying them.
 - **Resilience.** On rate limits (429 / 503) the resolver retries with linear back-off and alternates between `openai/gpt-oss-120b` and `openai/gpt-oss-20b`; any other failure falls back to `flag`.
 - **Secrets** are read from the `GROQ_API_KEY` environment variable only.
 
-## Changes in v1.1 (hardening after the paper)
+## Reproducing the paper
 
-The paper's results correspond to the first commit (tag `v1.0-paper`). Version 1.1 fixes problems found in a code review:
+- The `main` branch holds the code, datasets and results used for the submitted paper (tag `v1.0-submission`).
+- Use the datasets in `data/` as provided. The controlled-noise partitions were generated without a fixed random seed, so regenerating them with `generator.py` produces different random errors and slightly different numbers.
+- LLM results depend on a hosted model; the cached responses in `results/llm_cache.json` are provided so the Hybrid and LLM-only results can be replayed.
 
-| Change | Problem fixed |
-| :--- | :--- |
-| Ambiguous comma escalates (`mapper.py`) | `250,0 kg` was read as 2500.0 kg and auto-fixed 10× too large. A comma is now a thousands separator only when followed by exactly three digits. |
-| Non-finite numbers rejected (`mapper.py`) | `NaN` passed the range check (`nan < min` is false) and could be accepted. |
-| `utf-8-sig` input (`parsers.py`) | CSV files with a byte-order mark (common from Excel) made the first header match only fuzzily and escalated every record. |
-| Source-prefixed fallback IDs (`parsers.py`) | Records without `_rid` collided across files (`R0001` in every file). |
-| Post-check of LLM output (`tier2_llm.py`) | LLM answers were only checked structurally. |
-| Response cache (`tier2_llm.py`) | Replays were not cached in code; keyed by a 24-character SHA-256 of model, mapped record and escalation reasons. |
-| Lazy Tier 2 (`pipeline.py`) | The pipeline demanded an API key even when nothing was escalated. |
+## Follow-up work
 
-Results in this README refer to v1.0; re-running the benchmarks with v1.1 may change the held-out numbers (the 25 decimal-comma errors are now escalated instead of auto-fixed).
+After the paper was submitted, a code review found a few robustness issues (ambiguous decimal commas, `NaN` weights, CSV files with a byte-order mark, record-ID collisions across files, and the LLM output being checked only structurally). The fixes are kept on the `v1.1-hardening` branch so that `main` continues to match the submitted results.
 
 ## Limitations
 
