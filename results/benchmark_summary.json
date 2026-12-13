@@ -1,0 +1,29 @@
+[
+  {
+    "tag": "noise10",
+    "total": 100,
+    "tier1_handled": 100,
+    "tier2_handled": 0,
+    "accuracy": 1.0,
+    "avg_latency_ms": 2.3163289995864034,
+    "misclassifications": 0
+  },
+  {
+    "tag": "noise30",
+    "total": 100,
+    "tier1_handled": 90,
+    "tier2_handled": 10,
+    "accuracy": 0.94,
+    "avg_latency_ms": 661.0877110000001,
+    "misclassifications": 6
+  },
+  {
+    "tag": "noise50",
+    "total": 100,
+    "tier1_handled": 84,
+    "tier2_handled": 16,
+    "accuracy": 0.91,
+    "avg_latency_ms": 1867.7838470001006,
+    "misclassifications": 9
+  }
+]

@@ -1,0 +1,2018 @@
+{
+  "d097cdb56b5eda530aeba52e": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000001",
+      "customer_id": "CUST-439",
+      "origin": "Delhi",
+      "destination": "Karachi",
+      "weight_kg": 515.0,
+      "volume_cbm": 14.06,
+      "quantity": 66,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-15",
+      "delivery_date": "2026-03-17"
+    },
+    "reasoning": "All required fields are present, values are within numeric bounds, cities match canonical list, cargo_type matches allowed enum, and delivery_date is after pickup_date. No errors requiring auto\u2011fix, flag, or reject."
+  },
+  "0de7c832b9a2f909bb280671": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000003",
+      "customer_id": "CUST-559",
+      "origin": "Sharjah",
+      "destination": "Delhi",
+      "weight_kg": 675.0,
+      "volume_cbm": 34.63,
+      "quantity": 72,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-05",
+      "delivery_date": "2026-03-07"
+    },
+    "reasoning": "All required fields are present, values are within defined numeric bounds, cities match canonical list, cargo_type matches allowed enum, and dates are in correct order. No issues requiring auto-fix, flag, or reject."
+  },
+  "23f2649e88a5aa5e90d7f46e": {
+    "decision": "auto_fix",
+    "fixed_values": {
+      "shipment_id": "SHP-000014",
+      "customer_id": "CUST-193",
+      "origin": "Jeddah",
+      "destination": "Delhi",
+      "weight_kg": 3895.0,
+      "volume_cbm": 38.83,
+      "quantity": 64,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-05",
+      "delivery_date": "2026-03-17"
+    },
+    "reasoning": "The record is otherwise valid. The pickup_date raw value '05/03/2026' is ambiguous; interpreting it as 2026-03-05 yields a logical order with delivery_date (2026-03-17). This resolves the ambiguity, so we auto\u2011fix the pickup_date."
+  },
+  "b6cdfc1faf4765981c8546eb": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000021",
+      "customer_id": "CUST-452",
+      "origin": "Jeddah",
+      "destination": "Chennai",
+      "weight_kg": 3273.0,
+      "volume_cbm": 23.01,
+      "quantity": 90,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-02",
+      "delivery_date": "2026-03-05"
+    },
+    "reasoning": "All required canonical fields are present, values are within numeric bounds, cities match allowed list, cargo_type correctly normalized to 'fragile', dates are valid and in correct order. No errors requiring auto\u2011fix, flag, or reject."
+  },
+  "66021d6d131e2a5a82e6ae8b": {
+    "decision": "auto_fix",
+    "fixed_values": {
+      "shipment_id": "SHP-000061",
+      "customer_id": "CUST-257",
+      "origin": "Abu Dhabi",
+      "destination": "Delhi",
+      "weight_kg": 2354.0,
+      "volume_cbm": 49.57,
+      "quantity": 62,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-05",
+      "delivery_date": "2026-03-29"
+    },
+    "reasoning": "The record is otherwise valid. The pickup_date raw value '05/03/2026' is ambiguous. Interpreting it as 2026-05-03 would make delivery_date (2026-03-29) earlier than pickup, violating date order. Interpreting it as 2026-03-05 satisfies delivery_date >= pickup_date, so we auto\u2011fix the pickup_date to the unambiguous ISO format '2026-03-05'."
+  },
+  "6a0c385b2d9bb74ad9c28229": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000069",
+      "customer_id": "CUST-942",
+      "origin": "Abu Dhabi",
+      "destination": "Jeddah",
+      "weight_kg": 1661.0,
+      "volume_cbm": 48.26,
+      "quantity": 42,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-11",
+      "delivery_date": "2026-03-12"
+    },
+    "reasoning": "All required fields are present and valid. Cities match canonical list, numeric values are within bounds, dates are in correct order, and cargo_type is correctly normalized to 'perishable' despite extra words in raw input. No issues requiring auto-fix, flag, or reject."
+  },
+  "4f6d2e606a0389a92a71de94": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000073",
+      "customer_id": "CUST-283",
+      "origin": "Karachi",
+      "destination": "Mumbai",
+      "weight_kg": 3677.0,
+      "volume_cbm": 40.79,
+      "quantity": 10,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-22",
+      "delivery_date": "2026-03-23"
+    },
+    "reasoning": "All required fields are present, values are within allowed bounds, and canonical city names and cargo_type are valid. No corrections needed."
+  },
+  "8066824b50f7c07a28e1b726": {
+    "decision": "auto_fix",
+    "fixed_values": {
+      "shipment_id": "SHP-000077",
+      "customer_id": "CUST-419",
+      "origin": "Karachi",
+      "destination": "Abu Dhabi",
+      "weight_kg": 4011.0,
+      "volume_cbm": 10.1,
+      "quantity": 62,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-11",
+      "delivery_date": "2026-03-15"
+    },
+    "reasoning": "The pickup_date raw value \"11/03/2026\" is ambiguous. By evaluating both possible interpretations against the delivery_date, the only valid ordering is 2026-03-11 (pickup) and 2026-03-15 (delivery). The record was corrected to the canonical ISO format, satisfying all schema constraints."
+  },
+  "eaeb471823677b390059f1a0": {
+    "decision": "auto_fix",
+    "fixed_values": {
+      "shipment_id": "SHP-000086",
+      "customer_id": "CUST-362",
+      "origin": "Doha",
+      "destination": "Jebel Ali",
+      "weight_kg": 2300.0,
+      "volume_cbm": 6.68,
+      "quantity": 7,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-08",
+      "delivery_date": "2026-03-11"
+    },
+    "reasoning": "The raw pickup_date \"08/03/2026\" is ambiguous. By comparing both possible interpretations with the delivery_date (2026-03-11), only the interpretation 2026-03-08 satisfies delivery_date >= pickup_date. Therefore the date is safely normalized to \"2026-03-08\"."
+  },
+  "706003c69dae29c190b5ed08": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000087",
+      "customer_id": "CUST-691",
+      "origin": "Delhi",
+      "destination": "Jeddah",
+      "weight_kg": 2827.0,
+      "volume_cbm": 32.65,
+      "quantity": 68,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-02",
+      "delivery_date": "2026-03-04"
+    },
+    "reasoning": "All required fields are present, values are within defined numeric bounds, cities match canonical list, cargo_type matches allowed enum, and delivery_date is after pickup_date. No errors detected."
+  },
+  "3a0dacd74b01ee690ce018b8": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000001",
+      "customer_id": "CUST-439",
+      "origin": "Delhi",
+      "destination": "Karachi",
+      "weight_kg": 515.0,
+      "volume_cbm": 14.06,
+      "quantity": 66,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-15",
+      "delivery_date": "2026-03-17"
+    },
+    "reasoning": "All required fields are present, values are within allowed bounds, and data conforms to canonical types and formats. No corrections or escalations needed."
+  },
+  "205e671fac823686fe2fe20d": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000002",
+      "customer_id": "CUST-337",
+      "origin": "Delhi",
+      "destination": "Chennai",
+      "weight_kg": 269.0,
+      "volume_cbm": 19.82,
+      "quantity": 61,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-21",
+      "delivery_date": "2026-03-22"
+    },
+    "reasoning": "All required fields are present, values are within allowed ranges, city names match canonical list, cargo_type is valid, and pickup_date precedes delivery_date. No corrections needed."
+  },
+  "efbf473c8ee7ea676ff0c490": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000003",
+      "customer_id": "CUST-559",
+      "origin": "Sharjah",
+      "destination": "Delhi",
+      "weight_kg": 675.0,
+      "volume_cbm": 34.63,
+      "quantity": 72,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-05",
+      "delivery_date": "2026-03-07"
+    },
+    "reasoning": "All required fields are present, values are within allowed bounds, and canonical city names match the allowed list. No corrections or escalations are needed."
+  },
+  "554a77b955a179e1d949c394": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000004",
+      "customer_id": "CUST-532",
+      "origin": "Riyadh",
+      "destination": "Sharjah",
+      "weight_kg": 4217.0,
+      "volume_cbm": 40.26,
+      "quantity": 46,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-16",
+      "delivery_date": "2026-03-21"
+    },
+    "reasoning": "All required fields are present, values conform to schema types and bounds, cities and cargo_type match allowed canonical values, and date order is valid. No issues detected."
+  },
+  "df783c5da7cf68f06f60aa4b": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000005",
+      "customer_id": "CUST-708",
+      "origin": "Delhi",
+      "destination": "Jeddah",
+      "weight_kg": 2810.0,
+      "volume_cbm": 28.23,
+      "quantity": 94,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-03",
+      "delivery_date": "2026-03-04"
+    },
+    "reasoning": "All fields present and valid. Origin 'Delhi' and destination 'Jeddah' are canonical cities. weight_kg 2810.0 within [0.1, 50000]. volume_cbm 28.23 within [0.01, 200]. quantity 94 within [1, 100000]. cargo_type 'general' is a valid enum value. Dates in YYYY-MM-DD format with delivery_date (2026-03-04) after pickup_date (2026-03-03). No issues found."
+  },
+  "e51cb7dfd322699ecf9d7de2": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000006",
+      "customer_id": "CUST-503",
+      "origin": "Doha",
+      "destination": "Muscat",
+      "weight_kg": 2955.0,
+      "volume_cbm": 32.16,
+      "quantity": 27,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-09",
+      "delivery_date": "2026-03-10"
+    },
+    "reasoning": "All fields present and valid. Origin 'DOH' correctly resolved to canonical 'Doha'. Destination 'Muscat' is canonical. weight_kg (2955.0) within [0.1, 50000]. volume_cbm (32.16) within [0.01, 200]. quantity (27) within [1, 100000]. cargo_type 'general' is a valid enum value. Dates in YYYY-MM-DD format with delivery_date (2026-03-10) >= pickup_date (2026-03-09). No issues found."
+  },
+  "cdb51ea166158bec811ce71d": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000007",
+      "customer_id": "CUST-807",
+      "origin": "Riyadh",
+      "destination": "Jeddah",
+      "weight_kg": 2521.0,
+      "volume_cbm": 1.15,
+      "quantity": 94,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-11",
+      "delivery_date": "2026-03-15"
+    },
+    "reasoning": "All required fields are present, values conform to schema types and bounds, cities match canonical list, cargo_type is valid, and dates are in correct order. No issues detected."
+  },
+  "f2d902af53ed519b7efec05a": {
+    "decision": "flag",
+    "fixed_values": {
+      "shipment_id": "SHP-000008",
+      "customer_id": "CUST-297",
+      "origin": "Karachi",
+      "destination": "Riyadh",
+      "weight_kg": 9000000.0,
+      "volume_cbm": 46.68,
+      "quantity": 64,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-26",
+      "delivery_date": "2026-03-31"
+    },
+    "reasoning": "The weight_kg value of 9,000,000.0 kg exceeds the allowed maximum of 50,000 kg, triggering an out_of_range error. No other fields require auto-fixing, so the record is escalated to human review."
+  },
+  "c76b9f2c236c6e03ff8cd952": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000009",
+      "customer_id": "CUST-541",
+      "origin": "Sharjah",
+      "destination": "Jeddah",
+      "weight_kg": 686.0,
+      "volume_cbm": 29.82,
+      "quantity": 79,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-15",
+      "delivery_date": "2026-03-17"
+    },
+    "reasoning": "All required fields are present, values are within specified bounds, city names match canonical list, cargo_type is valid, and dates are in correct order. No corrections or escalations needed."
+  },
+  "f47a65e1202363aa8e9c3edd": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000010",
+      "customer_id": "CUST-953",
+      "origin": "Jeddah",
+      "destination": "Dubai",
+      "weight_kg": 442.0,
+      "volume_cbm": 12.68,
+      "quantity": 79,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-26",
+      "delivery_date": "2026-03-27"
+    },
+    "reasoning": "All required fields are present, values conform to schema types and bounds, cities match canonical list, cargo_type is valid, and delivery_date is after pickup_date. No issues detected."
+  },
+  "d89cbc35ba828b5e9dd150ad": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000011",
+      "customer_id": "CUST-625",
+      "origin": "Sharjah",
+      "destination": "Jeddah",
+      "weight_kg": 4287.0,
+      "volume_cbm": 29.02,
+      "quantity": 35,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-26",
+      "delivery_date": "2026-03-28"
+    },
+    "reasoning": "All required fields are present, values are within specified bounds, city names match canonical list, cargo_type is valid, and dates are in correct order. No corrections or escalations needed."
+  },
+  "1e63411f77afa42122920505": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000012",
+      "customer_id": "CUST-601",
+      "origin": "Abu Dhabi",
+      "destination": "Jebel Ali",
+      "weight_kg": 3196.0,
+      "volume_cbm": 21.7,
+      "quantity": 10,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-07",
+      "delivery_date": "2026-03-08"
+    },
+    "reasoning": "All required fields are present, values conform to canonical schema, cities match allowed list, numeric values are within bounds, cargo_type is valid, and dates are correctly ordered. No corrections needed."
+  },
+  "43f38d6806ed40b094468ab9": {
+    "decision": "flag",
+    "fixed_values": {
+      "shipment_id": "SHP-000013",
+      "customer_id": "CUST-625",
+      "origin": "Mumbai",
+      "destination": "Sharjah",
+      "weight_kg": 1198.0,
+      "volume_cbm": 10.72,
+      "quantity": 16,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-09",
+      "delivery_date": "2026-03-06"
+    },
+    "reasoning": "date_order: delivery_date (2026-03-06) is before pickup_date (2026-03-09). Both dates are in unambiguous YYYY-MM-DD format, so no alternative interpretation resolves the inversion. Escalating to human review."
+  },
+  "a529b1506cb9804b6e2ad725": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000014",
+      "customer_id": "CUST-193",
+      "origin": "Jeddah",
+      "destination": "Delhi",
+      "weight_kg": 3895.0,
+      "volume_cbm": 38.83,
+      "quantity": 64,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-05",
+      "delivery_date": "2026-03-17"
+    },
+    "reasoning": "All required fields are present and valid. Cities match canonical list, cargo_type is allowed, numeric values are within bounds, and dates are in correct order with pickup_date earlier than delivery_date. No corrections needed."
+  },
+  "1be765ee3fd56ad2ec8a339b": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000015",
+      "customer_id": "CUST-822",
+      "origin": "Delhi",
+      "destination": "Chennai",
+      "weight_kg": 3947.0,
+      "volume_cbm": 43.32,
+      "quantity": 51,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-04",
+      "delivery_date": "2026-03-08"
+    },
+    "reasoning": "All required fields are present, values are within allowed ranges, city names match canonical list, cargo_type is valid, and pickup_date precedes delivery_date. No corrections needed."
+  },
+  "5ad12233c310726601e8e667": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000016",
+      "customer_id": "CUST-723",
+      "origin": "Karachi",
+      "destination": "Delhi",
+      "weight_kg": 1877.0,
+      "volume_cbm": 43.3,
+      "quantity": 5,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-31",
+      "delivery_date": "2026-04-05"
+    },
+    "reasoning": "All required fields are present and valid. Cities resolve to canonical allowed values (origin alias KHI -> Karachi, destination Delhi). Numeric fields are within defined bounds. cargo_type matches allowed enum. Dates are correctly formatted and delivery_date is after pickup_date. No issues requiring auto\u2011fix, flag, or reject."
+  },
+  "6dfc8dd82549685a912882c1": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000017",
+      "customer_id": "CUST-548",
+      "origin": "Chennai",
+      "destination": "Mumbai",
+      "weight_kg": 4202.0,
+      "volume_cbm": 21.17,
+      "quantity": 31,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-19",
+      "delivery_date": "2026-03-22"
+    },
+    "reasoning": "All required fields are present, correctly typed, and within the specified bounds. No corrections or escalations are needed."
+  },
+  "4fdb765446e85423bf47e58d": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000018",
+      "customer_id": "CUST-188",
+      "origin": "Dubai",
+      "destination": "Muscat",
+      "weight_kg": 3495.0,
+      "volume_cbm": 17.3,
+      "quantity": 73,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-06",
+      "delivery_date": "2026-03-08"
+    },
+    "reasoning": "All fields present and valid. Origin 'Dubai' and destination 'Muscat' are canonical cities. weight_kg 3495.0 within [0.1, 50000]. volume_cbm 17.3 within [0.01, 200]. quantity 73 within [1, 100000]. cargo_type 'hazardous' is a valid enum value. Dates in YYYY-MM-DD format with delivery_date (2026-03-08) after pickup_date (2026-03-06). No issues found."
+  },
+  "a96012b755f7269770d0aa96": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000019",
+      "customer_id": "CUST-208",
+      "origin": "Mumbai",
+      "destination": "Riyadh",
+      "weight_kg": 3590.0,
+      "volume_cbm": 2.75,
+      "quantity": 96,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-19",
+      "delivery_date": "2026-03-23"
+    },
+    "reasoning": "All required fields are present, values conform to schema bounds, cities and cargo_type are canonical, and dates are in correct order."
+  },
+  "10e0c671ddbe5dcb86184dcb": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000020",
+      "customer_id": "CUST-885",
+      "origin": "Dubai",
+      "destination": "Doha",
+      "weight_kg": 2243.0,
+      "volume_cbm": 22.93,
+      "quantity": 74,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-23",
+      "delivery_date": "2026-03-24"
+    },
+    "reasoning": "All required fields are present, values are within allowed ranges, city names match canonical list, cargo_type is valid, and pickup_date precedes delivery_date. No corrections needed."
+  },
+  "14efb1dc1df3f30cd2e4556d": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000021",
+      "customer_id": "CUST-452",
+      "origin": "Jeddah",
+      "destination": "Chennai",
+      "weight_kg": 3273.0,
+      "volume_cbm": 23.01,
+      "quantity": 90,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-02",
+      "delivery_date": "2026-03-05"
+    },
+    "reasoning": "All required fields are present, values are within numeric bounds, cities match canonical list, cargo_type is a valid enum, and dates are in correct order. No errors detected."
+  },
+  "c11394fce2c808587f56588d": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000022",
+      "customer_id": "CUST-270",
+      "origin": "Jebel Ali",
+      "destination": "Doha",
+      "weight_kg": 1328.0,
+      "volume_cbm": 29.42,
+      "quantity": 31,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-26",
+      "delivery_date": "2026-03-30"
+    },
+    "reasoning": "All required fields are present, correctly typed, and within the specified bounds. No corrections or escalations are needed."
+  },
+  "618b69abd18f1c7a17f331fc": {
+    "decision": "flag",
+    "fixed_values": {
+      "shipment_id": "SHP-000023",
+      "customer_id": "CUST-243",
+      "origin": "Sharjah",
+      "destination": "Dubai",
+      "weight_kg": 1070.0,
+      "volume_cbm": 17.14,
+      "quantity": 39,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-24",
+      "delivery_date": "2026-03-26"
+    },
+    "reasoning": "All Groq fallback models busy or quota reached."
+  },
+  "6cee12a872a012085ef46ea1": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000024",
+      "customer_id": "CUST-714",
+      "origin": "Chennai",
+      "destination": "Mumbai",
+      "weight_kg": 4182.0,
+      "volume_cbm": 43.45,
+      "quantity": 40,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-28",
+      "delivery_date": "2026-03-31"
+    },
+    "reasoning": "All required fields are present and valid. Cities are canonical, numeric values are within bounds, cargo_type is allowed, and dates are correctly ordered. No issues detected."
+  },
+  "e0f20a6e45400122bcbc0395": {
+    "decision": "flag",
+    "fixed_values": {
+      "shipment_id": "SHP-000025",
+      "customer_id": "CUST-600",
+      "origin": "Muscat",
+      "destination": "Doha",
+      "weight_kg": 3660.0,
+      "volume_cbm": 32.32,
+      "quantity": 46,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-21",
+      "delivery_date": "2026-03-18"
+    },
+    "reasoning": "delivery_date (2026-03-18) is before pickup_date (2026-03-21), violating the date order rule. No auto-fix is possible for this error."
+  },
+  "b646183adbc8b4db59929c4a": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000026",
+      "customer_id": "CUST-923",
+      "origin": "Muscat",
+      "destination": "Mumbai",
+      "weight_kg": 4940.0,
+      "volume_cbm": 14.74,
+      "quantity": 8,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-23",
+      "delivery_date": "2026-03-25"
+    },
+    "reasoning": "All fields present and valid. Origin 'Muscat' and destination 'Mumbai' are canonical cities. weight_kg 4940.0 within [0.1, 50000]. volume_cbm 14.74 within [0.01, 200]. quantity 8 within [1, 100000]. cargo_type 'general' is a valid enum value. Dates in YYYY-MM-DD format with delivery_date (2026-03-25) after pickup_date (2026-03-23). No issues found."
+  },
+  "058c837061a4135971f66d19": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000027",
+      "customer_id": "CUST-238",
+      "origin": "Sharjah",
+      "destination": "Dubai",
+      "weight_kg": 4531.0,
+      "volume_cbm": 15.64,
+      "quantity": 68,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-02",
+      "delivery_date": "2026-03-05"
+    },
+    "reasoning": "All required fields are present, values conform to schema types and numeric bounds, cities match canonical list, cargo_type is valid, and delivery_date is after pickup_date. No issues detected."
+  },
+  "bb367f86f2745b01d7d8ad83": {
+    "decision": "flag",
+    "fixed_values": {
+      "shipment_id": "SHP-000028",
+      "customer_id": "CUST-621",
+      "origin": "Chennai",
+      "destination": "Delhi",
+      "weight_kg": 683.0,
+      "volume_cbm": 21.47,
+      "quantity": 55,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-17",
+      "delivery_date": "2026-03-14"
+    },
+    "reasoning": "delivery_date (2026-03-14) is before pickup_date (2026-03-17), violating date order rule."
+  },
+  "182cef4f6295f130ba2b27f8": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000029",
+      "customer_id": "CUST-167",
+      "origin": "Jeddah",
+      "destination": "Dubai",
+      "weight_kg": 444.0,
+      "volume_cbm": 4.09,
+      "quantity": 5,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-28",
+      "delivery_date": "2026-03-31"
+    },
+    "reasoning": "All required fields are present, values are within numeric bounds, dates are in correct order, cities resolve to allowed canonical names, and cargo_type is valid. No issues detected."
+  },
+  "9c50c7ca444e5cbcf7b10ed6": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000030",
+      "customer_id": "CUST-142",
+      "origin": "Dubai",
+      "destination": "Karachi",
+      "weight_kg": 1315.0,
+      "volume_cbm": 36.78,
+      "quantity": 39,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-14",
+      "delivery_date": "2026-03-19"
+    },
+    "reasoning": "All required fields are present, values are within specified bounds, and data conforms to canonical formats and enums. No corrections or escalations are needed."
+  },
+  "43153ed9193292bda5ba8c39": {
+    "decision": "flag",
+    "fixed_values": {
+      "shipment_id": "SHP-000031",
+      "customer_id": "CUST-517",
+      "origin": "Riyadh",
+      "destination": "Muscat",
+      "weight_kg": 9000000.0,
+      "volume_cbm": 13.52,
+      "quantity": 15,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-06",
+      "delivery_date": "2026-03-09"
+    },
+    "reasoning": "All Groq fallback models busy or quota reached."
+  },
+  "d8e69ac7cd6cb78a6d07bf9f": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000032",
+      "customer_id": "CUST-499",
+      "origin": "Karachi",
+      "destination": "Dubai",
+      "weight_kg": 144.0,
+      "volume_cbm": 36.53,
+      "quantity": 56,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-14",
+      "delivery_date": "2026-03-17"
+    },
+    "reasoning": "All required fields are present, values conform to type and numeric bounds, cities match canonical list, cargo_type is valid, and delivery_date is after pickup_date. No issues detected."
+  },
+  "72dbafbce5d37326926f5dbe": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000033",
+      "customer_id": "CUST-821",
+      "origin": "Doha",
+      "destination": "Karachi",
+      "weight_kg": 1431.0,
+      "volume_cbm": 9.59,
+      "quantity": 67,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-21",
+      "delivery_date": "2026-03-22"
+    },
+    "reasoning": "All required fields are present, correctly typed, and within the specified bounds. No corrections or escalations are needed."
+  },
+  "8e05ed723d35decf982167b0": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000034",
+      "customer_id": "CUST-207",
+      "origin": "Jebel Ali",
+      "destination": "Abu Dhabi",
+      "weight_kg": 2778.0,
+      "volume_cbm": 25.83,
+      "quantity": 9,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-18",
+      "delivery_date": "2026-03-22"
+    },
+    "reasoning": "All fields present and valid. Origin 'Jebel Ali' and destination 'Abu Dhabi' are canonical cities. weight_kg 2778.0 within [0.1, 50000]. volume_cbm 25.83 within [0.01, 200]. quantity 9 within [1, 100000]. cargo_type 'perishable' is a valid enum value. Dates in YYYY-MM-DD format with delivery_date (2026-03-22) after pickup_date (2026-03-18). No issues found."
+  },
+  "1444636dd8f10da36cfb0a7e": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000035",
+      "customer_id": "CUST-579",
+      "origin": "Chennai",
+      "destination": "Doha",
+      "weight_kg": 192.0,
+      "volume_cbm": 41.02,
+      "quantity": 50,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-18",
+      "delivery_date": "2026-03-22"
+    },
+    "reasoning": "All required fields are present, values conform to schema types and bounds, cities match canonical list, cargo_type is valid, and dates are correctly ordered. No issues detected."
+  },
+  "915fd253a89fb57c3391e022": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000036",
+      "customer_id": "CUST-696",
+      "origin": "Dubai",
+      "destination": "Sharjah",
+      "weight_kg": 1467.0,
+      "volume_cbm": 49.87,
+      "quantity": 40,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-17",
+      "delivery_date": "2026-03-18"
+    },
+    "reasoning": "All required fields are present, values are within allowed ranges, city names match canonical list, cargo_type is valid, and pickup_date precedes delivery_date. No corrections needed."
+  },
+  "0f6e8690e3897b47aa00e54d": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000037",
+      "customer_id": "CUST-645",
+      "origin": "Jebel Ali",
+      "destination": "Riyadh",
+      "weight_kg": 476.0,
+      "volume_cbm": 41.05,
+      "quantity": 8,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-27",
+      "delivery_date": "2026-04-01"
+    },
+    "reasoning": "All required fields are present, values conform to schema types and numeric bounds, cities match canonical list, cargo_type is valid, and dates are correctly ordered. No issues detected."
+  },
+  "c4b33600662319cadc2510ef": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000038",
+      "customer_id": "CUST-141",
+      "origin": "Muscat",
+      "destination": "Riyadh",
+      "weight_kg": 2100.0,
+      "volume_cbm": 10.02,
+      "quantity": 56,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-01",
+      "delivery_date": "2026-03-05"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "6646ac8231d65f8310ad9d5b": {
+    "decision": "flag",
+    "fixed_values": {
+      "shipment_id": "SHP-000039",
+      "customer_id": "CUST-333",
+      "origin": "Karachi",
+      "destination": "Sharjah",
+      "weight_kg": 9000000.0,
+      "volume_cbm": 46.32,
+      "quantity": 20,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-03",
+      "delivery_date": "2026-03-07"
+    },
+    "reasoning": "The weight_kg value 9000000.0 exceeds the allowed maximum of 50000 kg, triggering an out_of_range condition. No other recoverable errors are present, so the record is flagged for human review."
+  },
+  "f58e15b1f0f21e41a0522534": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000040",
+      "customer_id": "CUST-231",
+      "origin": "Doha",
+      "destination": "Jebel Ali",
+      "weight_kg": 3679.0,
+      "volume_cbm": 32.19,
+      "quantity": 27,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-04",
+      "delivery_date": "2026-03-08"
+    },
+    "reasoning": "All fields present and valid. Origin 'Doha' and destination 'Jebel Ali' are canonical cities. weight_kg 3679.0 within [0.1, 50000]. volume_cbm 32.19 within [0.01, 200]. quantity 27 within [1, 100000]. cargo_type 'perishable' is a valid enum value. Dates in YYYY-MM-DD format with delivery_date (2026-03-08) after pickup_date (2026-03-04). No issues found."
+  },
+  "a800ef36d2b4423dc19622aa": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000041",
+      "customer_id": "CUST-927",
+      "origin": "Jebel Ali",
+      "destination": "Karachi",
+      "weight_kg": 4619.0,
+      "volume_cbm": 29.49,
+      "quantity": 21,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-25",
+      "delivery_date": "2026-03-27"
+    },
+    "reasoning": "All required fields are present, values are within allowed bounds, city names match canonical list, cargo_type is valid, and dates are in correct order. No corrections needed."
+  },
+  "8e7fcf9c93088e149088e5dc": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000042",
+      "customer_id": "CUST-487",
+      "origin": "Delhi",
+      "destination": "Jebel Ali",
+      "weight_kg": 2416.0,
+      "volume_cbm": 32.84,
+      "quantity": 7,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-27",
+      "delivery_date": "2026-03-30"
+    },
+    "reasoning": "All required fields are present, values are within specified bounds, city names match canonical list, cargo_type is valid, and dates are in correct order. No corrections needed."
+  },
+  "3d5c368f8b581141dbaba78d": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000043",
+      "customer_id": "CUST-965",
+      "origin": "Abu Dhabi",
+      "destination": "Dubai",
+      "weight_kg": 3040.0,
+      "volume_cbm": 11.53,
+      "quantity": 18,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-09",
+      "delivery_date": "2026-03-14"
+    },
+    "reasoning": "All required fields are present, correctly typed, and within the specified bounds. No corrections or escalations are needed."
+  },
+  "9f7b8b660d5a7e68414e59d8": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000044",
+      "customer_id": "CUST-228",
+      "origin": "Jebel Ali",
+      "destination": "Sharjah",
+      "weight_kg": 1370.0,
+      "volume_cbm": 36.05,
+      "quantity": 44,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-30",
+      "delivery_date": "2026-04-02"
+    },
+    "reasoning": "All required fields are present, correctly typed, and within the specified bounds. No corrections or escalations are needed."
+  },
+  "75b9c9223a564095ce244145": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000045",
+      "customer_id": "CUST-592",
+      "origin": "Mumbai",
+      "destination": "Doha",
+      "weight_kg": 4107.0,
+      "volume_cbm": 38.05,
+      "quantity": 50,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-05",
+      "delivery_date": "2026-03-06"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "11cc4516af959f731dd6fe67": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000046",
+      "customer_id": "CUST-973",
+      "origin": "Jebel Ali",
+      "destination": "Abu Dhabi",
+      "weight_kg": 2589.0,
+      "volume_cbm": 37.41,
+      "quantity": 39,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-19",
+      "delivery_date": "2026-03-24"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are logically ordered. No corrections or escalations needed."
+  },
+  "e66200d9e38f1b77ad43c37f": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000047",
+      "customer_id": "CUST-291",
+      "origin": "Doha",
+      "destination": "Chennai",
+      "weight_kg": 2356.0,
+      "volume_cbm": 11.18,
+      "quantity": 19,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-17",
+      "delivery_date": "2026-03-19"
+    },
+    "reasoning": "All required fields are present, values are within allowed bounds, dates are correctly ordered, and city names match canonical entries. No corrections or escalations are needed."
+  },
+  "980e8d4048e6526a51cb4160": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000048",
+      "customer_id": "CUST-547",
+      "origin": "Jebel Ali",
+      "destination": "Riyadh",
+      "weight_kg": 509.0,
+      "volume_cbm": 8.74,
+      "quantity": 2,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-12",
+      "delivery_date": "2026-03-14"
+    },
+    "reasoning": "All required fields are present, correctly formatted, and within the specified bounds. No corrections or escalations are needed."
+  },
+  "26931c01ce14c2a34d53705b": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000049",
+      "customer_id": "CUST-523",
+      "origin": "Doha",
+      "destination": "Mumbai",
+      "weight_kg": 1950.0,
+      "volume_cbm": 31.49,
+      "quantity": 83,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-11",
+      "delivery_date": "2026-03-14"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "f5dcf5e9df9c31693fa8d450": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000050",
+      "customer_id": "CUST-308",
+      "origin": "Jebel Ali",
+      "destination": "Sharjah",
+      "weight_kg": 2288.0,
+      "volume_cbm": 38.55,
+      "quantity": 80,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-18",
+      "delivery_date": "2026-03-21"
+    },
+    "reasoning": "All required fields are present, values are within specified bounds, city names match canonical list, cargo_type is valid, and dates are in correct format with proper order. No corrections or escalations needed."
+  },
+  "a476927b6ea28e0b2a29f198": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000051",
+      "customer_id": "CUST-844",
+      "origin": "Doha",
+      "destination": "Chennai",
+      "weight_kg": 328.0,
+      "volume_cbm": 8.96,
+      "quantity": 80,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-03",
+      "delivery_date": "2026-03-07"
+    },
+    "reasoning": "All required fields are present, values are within allowed bounds, city names match canonical list (aliases resolved), cargo_type is valid, and dates are in correct order. No corrections needed."
+  },
+  "1c74ddb4ac3f9a7b93a68fa3": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000052",
+      "customer_id": "CUST-880",
+      "origin": "Karachi",
+      "destination": "Muscat",
+      "weight_kg": 4844.0,
+      "volume_cbm": 35.73,
+      "quantity": 98,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-11",
+      "delivery_date": "2026-03-14"
+    },
+    "reasoning": "All required fields are present, correctly typed, and within the specified bounds. No corrections or escalations are needed."
+  },
+  "07640ef02d864bb7dddca263": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000053",
+      "customer_id": "CUST-693",
+      "origin": "Jeddah",
+      "destination": "Dubai",
+      "weight_kg": 2487.0,
+      "volume_cbm": 18.15,
+      "quantity": 1,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-22",
+      "delivery_date": "2026-03-26"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "6b9bb5df7fa63d42b4c60867": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000054",
+      "customer_id": "CUST-249",
+      "origin": "Dubai",
+      "destination": "Delhi",
+      "weight_kg": 1276.0,
+      "volume_cbm": 31.66,
+      "quantity": 18,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-04",
+      "delivery_date": "2026-03-08"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "67ab331c7dff1e01c993857b": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000055",
+      "customer_id": "CUST-202",
+      "origin": "Muscat",
+      "destination": "Doha",
+      "weight_kg": 2898.0,
+      "volume_cbm": 1.72,
+      "quantity": 11,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-03",
+      "delivery_date": "2026-03-08"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "9cb71d7cb0895d5578430ff6": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000056",
+      "customer_id": "CUST-546",
+      "origin": "Muscat",
+      "destination": "Dubai",
+      "weight_kg": 822.0,
+      "volume_cbm": 45.47,
+      "quantity": 73,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-11",
+      "delivery_date": "2026-03-13"
+    },
+    "reasoning": "All required fields are present, values are within allowed ranges, city names match canonical list, cargo_type is valid, and dates are in correct order. No corrections needed."
+  },
+  "938bb0a87b47b6820a0ddd64": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000057",
+      "customer_id": "CUST-535",
+      "origin": "Jeddah",
+      "destination": "Karachi",
+      "weight_kg": 4160.0,
+      "volume_cbm": 15.31,
+      "quantity": 2,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-19",
+      "delivery_date": "2026-03-23"
+    },
+    "reasoning": "All required fields are present, values are within allowed ranges, city names match canonical list, cargo_type is valid, and dates are in correct order and format. No corrections needed."
+  },
+  "37151503398597f53719bef0": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000058",
+      "customer_id": "CUST-514",
+      "origin": "Abu Dhabi",
+      "destination": "Mumbai",
+      "weight_kg": 416.0,
+      "volume_cbm": 34.98,
+      "quantity": 66,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-30",
+      "delivery_date": "2026-04-02"
+    },
+    "reasoning": "All required fields are present, correctly typed, and within the specified bounds. No corrections or escalations are needed."
+  },
+  "efd80f0de070c38d215ca9ec": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000059",
+      "customer_id": "CUST-154",
+      "origin": "Muscat",
+      "destination": "Abu Dhabi",
+      "weight_kg": 3651.0,
+      "volume_cbm": 19.81,
+      "quantity": 83,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-18",
+      "delivery_date": "2026-03-22"
+    },
+    "reasoning": "All required fields are present, correctly typed, and within the specified bounds. No corrections or escalations are needed."
+  },
+  "ddc965dc9cb0a185abf11000": {
+    "decision": "flag",
+    "fixed_values": {
+      "shipment_id": "SHP-000060",
+      "customer_id": "CUST-721",
+      "origin": "Jeddah",
+      "destination": "Delhi",
+      "weight_kg": 4548.0,
+      "volume_cbm": 21.96,
+      "quantity": 54,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-20",
+      "delivery_date": "2026-03-17"
+    },
+    "reasoning": "The delivery_date (2026-03-17) is before the pickup_date (2026-03-20), violating the date_order rule. No auto-fix is possible for this ordering issue, so the record is escalated to human review."
+  },
+  "d4435d8879aeb6e1c1f69ff3": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000061",
+      "customer_id": "CUST-257",
+      "origin": "Abu Dhabi",
+      "destination": "Delhi",
+      "weight_kg": 2354.0,
+      "volume_cbm": 49.57,
+      "quantity": 62,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-05",
+      "delivery_date": "2026-03-29"
+    },
+    "reasoning": "All required fields are present, values are within allowed bounds, and dates are logically ordered. No corrections needed."
+  },
+  "a38773807dc35456fcd661a3": {
+    "decision": "reject",
+    "fixed_values": {
+      "customer_id": "CUST-504",
+      "origin": "Riyadh",
+      "destination": "Jebel Ali",
+      "weight_kg": 3901.0,
+      "volume_cbm": 1.55,
+      "quantity": 59,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-08",
+      "delivery_date": "2026-03-09",
+      "shipment_id": null
+    },
+    "reasoning": "The record is missing the required field 'shipment_id', which is mandatory for a valid shipment record. No other errors are severe enough to override this missing field, so the record must be rejected."
+  },
+  "db22d8f12010493d2d925f31": {
+    "decision": "reject",
+    "fixed_values": {
+      "shipment_id": "SHP-000063",
+      "customer_id": "CUST-719",
+      "origin": "Riyadh",
+      "destination": "Dubai",
+      "volume_cbm": 33.81,
+      "quantity": 14,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-25",
+      "delivery_date": "2026-03-26",
+      "weight_kg": null
+    },
+    "reasoning": "Missing required field weight_kg"
+  },
+  "624c849c05b8b8b47e0d9e93": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000064",
+      "customer_id": "CUST-359",
+      "origin": "Jebel Ali",
+      "destination": "Dubai",
+      "weight_kg": 274.0,
+      "volume_cbm": 41.15,
+      "quantity": 9,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-14",
+      "delivery_date": "2026-03-18"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "5f371a20d6f5ab2106f39cdd": {
+    "decision": "flag",
+    "fixed_values": {
+      "shipment_id": "SHP-000065",
+      "customer_id": "CUST-910",
+      "origin": "Jeddah",
+      "destination": "Abu Dhabi",
+      "weight_kg": 2380.0,
+      "volume_cbm": 43.79,
+      "quantity": 27,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-31",
+      "delivery_date": "2026-03-28"
+    },
+    "reasoning": "The delivery_date (2026-03-28) is before the pickup_date (2026-03-31), violating the date_order rule. No auto-fix is possible for this ordering issue, so the record is escalated to human review."
+  },
+  "b247ef9e8f2cef71437cc2de": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000066",
+      "customer_id": "CUST-283",
+      "origin": "Dubai",
+      "destination": "Muscat",
+      "weight_kg": 172.0,
+      "volume_cbm": 29.69,
+      "quantity": 19,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-09",
+      "delivery_date": "2026-03-10"
+    },
+    "reasoning": "All required fields are present, values are within allowed ranges, city names match canonical list, cargo_type is valid, and pickup_date precedes delivery_date. No corrections needed."
+  },
+  "0d3ffc441652e97722f6d77a": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000067",
+      "customer_id": "CUST-373",
+      "origin": "Jebel Ali",
+      "destination": "Riyadh",
+      "weight_kg": 2230.0,
+      "volume_cbm": 16.1,
+      "quantity": 1,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-14",
+      "delivery_date": "2026-03-15"
+    },
+    "reasoning": "All required fields are present, values are within allowed ranges, cities match canonical list, cargo_type is valid, and dates are in correct order."
+  },
+  "4fbcb262eb0b861aed595ccf": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000068",
+      "customer_id": "CUST-873",
+      "origin": "Muscat",
+      "destination": "Sharjah",
+      "weight_kg": 1710.0,
+      "volume_cbm": 24.96,
+      "quantity": 5,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-12",
+      "delivery_date": "2026-03-14"
+    },
+    "reasoning": "All required fields are present, values are within allowed bounds, city names match canonical entries (origin Muscat via alias MCT, destination Sharjah), cargo_type is a valid enum, and dates are in correct order. No corrections or escalations needed."
+  },
+  "7192264037d352c2d4526440": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000069",
+      "customer_id": "CUST-942",
+      "origin": "Abu Dhabi",
+      "destination": "Jeddah",
+      "weight_kg": 1661.0,
+      "volume_cbm": 48.26,
+      "quantity": 42,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-11",
+      "delivery_date": "2026-03-12"
+    },
+    "reasoning": "All required fields are present, values are within allowed bounds, and the cargo_type has been correctly normalized to the allowed enum value 'perishable'. No corrections are needed."
+  },
+  "f3514f288d40a5569eff60ea": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000070",
+      "customer_id": "CUST-168",
+      "origin": "Abu Dhabi",
+      "destination": "Jebel Ali",
+      "weight_kg": 1026.0,
+      "volume_cbm": 39.0,
+      "quantity": 82,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-08",
+      "delivery_date": "2026-03-10"
+    },
+    "reasoning": "All required fields are present, values conform to schema types and bounds, cities match canonical list, cargo_type is allowed, and dates are in correct order. No issues detected."
+  },
+  "7109c6282fa8957064ec28d7": {
+    "decision": "flag",
+    "fixed_values": {
+      "shipment_id": "SHP-000071",
+      "customer_id": "CUST-329",
+      "origin": "Karachi",
+      "destination": "Jeddah",
+      "weight_kg": 3617.0,
+      "volume_cbm": 49.3,
+      "quantity": 44,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-25",
+      "delivery_date": "2026-03-22"
+    },
+    "reasoning": "delivery_date (2026-03-22) is before pickup_date (2026-03-25), violating date order rule."
+  },
+  "181679107efa9fc404d6f95c": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000072",
+      "customer_id": "CUST-282",
+      "origin": "Jeddah",
+      "destination": "Riyadh",
+      "weight_kg": 417.0,
+      "volume_cbm": 22.39,
+      "quantity": 20,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-09",
+      "delivery_date": "2026-03-12"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "8015f19df4bc8b3103a06a92": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000073",
+      "customer_id": "CUST-283",
+      "origin": "Karachi",
+      "destination": "Mumbai",
+      "weight_kg": 3677.0,
+      "volume_cbm": 40.79,
+      "quantity": 10,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-22",
+      "delivery_date": "2026-03-23"
+    },
+    "reasoning": "All required fields are present, values are within allowed bounds, city names match canonical list, cargo_type is a valid enum, and dates are in correct order. No corrections needed."
+  },
+  "39eb0c999801345d7975c2d9": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000074",
+      "customer_id": "CUST-987",
+      "origin": "Muscat",
+      "destination": "Riyadh",
+      "weight_kg": 2287.0,
+      "volume_cbm": 27.99,
+      "quantity": 58,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-24",
+      "delivery_date": "2026-03-27"
+    },
+    "reasoning": "All required fields are present, correctly typed, and within the specified bounds. No corrections or escalations are needed."
+  },
+  "484f59aa2123a09bde7711cb": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000075",
+      "customer_id": "CUST-638",
+      "origin": "Chennai",
+      "destination": "Abu Dhabi",
+      "weight_kg": 2132.0,
+      "volume_cbm": 27.4,
+      "quantity": 52,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-12",
+      "delivery_date": "2026-03-13"
+    },
+    "reasoning": "All required fields are present, values are within specified bounds, city names match canonical entries, cargo_type is valid, and dates are in correct order. No corrections or escalations needed."
+  },
+  "4575b97ef53d6efa4f80d23c": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000076",
+      "customer_id": "CUST-733",
+      "origin": "Delhi",
+      "destination": "Mumbai",
+      "weight_kg": 3072.0,
+      "volume_cbm": 5.93,
+      "quantity": 37,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-13",
+      "delivery_date": "2026-03-16"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "a805eaf8b6040dba650bc692": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000077",
+      "customer_id": "CUST-419",
+      "origin": "Karachi",
+      "destination": "Abu Dhabi",
+      "weight_kg": 4011.0,
+      "volume_cbm": 10.1,
+      "quantity": 62,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-11",
+      "delivery_date": "2026-03-15"
+    },
+    "reasoning": "All required fields are present and conform to the canonical schema. City names match allowed canonical values, numeric bounds are respected, cargo_type is valid, and the pickup and delivery dates are in correct order. No corrections are needed."
+  },
+  "6b2db9914191daa289e885e3": {
+    "decision": "flag",
+    "fixed_values": {
+      "shipment_id": "SHP-000078",
+      "customer_id": "CUST-206",
+      "origin": "Riyadh",
+      "destination": "Sharjah",
+      "weight_kg": 1962.0,
+      "volume_cbm": 22.11,
+      "quantity": 68,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-23",
+      "delivery_date": "2026-03-20"
+    },
+    "reasoning": "delivery_date (2026-03-20) is before pickup_date (2026-03-23), violating date order rule."
+  },
+  "aacbbbf210c8ac4ae235897a": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000079",
+      "customer_id": "CUST-707",
+      "origin": "Doha",
+      "destination": "Mumbai",
+      "weight_kg": 1202.0,
+      "volume_cbm": 27.44,
+      "quantity": 60,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-22",
+      "delivery_date": "2026-03-27"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "8e7b46ed0ac454a55cd8fba6": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000080",
+      "customer_id": "CUST-623",
+      "origin": "Jebel Ali",
+      "destination": "Sharjah",
+      "weight_kg": 2875.0,
+      "volume_cbm": 45.3,
+      "quantity": 28,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-18",
+      "delivery_date": "2026-03-22"
+    },
+    "reasoning": "All required fields are present, values are within specified bounds, city names match canonical list, cargo_type is valid, and dates are in correct format with proper order. No corrections or escalations needed."
+  },
+  "b9dd8475bdcf000da1a2fe88": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000081",
+      "customer_id": "CUST-849",
+      "origin": "Abu Dhabi",
+      "destination": "Chennai",
+      "weight_kg": 1607.0,
+      "volume_cbm": 49.75,
+      "quantity": 91,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-06",
+      "delivery_date": "2026-03-07"
+    },
+    "reasoning": "All required fields are present, values are within specified bounds, city names match canonical entries, cargo_type is valid, and dates are in correct order. No corrections or escalations needed."
+  },
+  "3de47794a63dbfe60bbe36ea": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000082",
+      "customer_id": "CUST-137",
+      "origin": "Sharjah",
+      "destination": "Karachi",
+      "weight_kg": 54.0,
+      "volume_cbm": 15.37,
+      "quantity": 89,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-17",
+      "delivery_date": "2026-03-20"
+    },
+    "reasoning": "All required fields are present, values are within allowed bounds, city names match canonical list, cargo_type is valid, and dates are in correct order. No corrections needed."
+  },
+  "79c21405d85c8a8b017869d4": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000083",
+      "customer_id": "CUST-858",
+      "origin": "Jeddah",
+      "destination": "Doha",
+      "weight_kg": 4928.0,
+      "volume_cbm": 0.79,
+      "quantity": 51,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-25",
+      "delivery_date": "2026-03-26"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "a9b14cb98e6044b9b565a380": {
+    "decision": "flag",
+    "fixed_values": {
+      "shipment_id": "SHP-000084",
+      "customer_id": "CUST-590",
+      "origin": "Doha",
+      "destination": "Muscat",
+      "weight_kg": 270.0,
+      "volume_cbm": 42.2,
+      "quantity": 33,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-08",
+      "delivery_date": "2026-03-05"
+    },
+    "reasoning": "delivery_date (2026-03-05) is before pickup_date (2026-03-08), violating date order rule."
+  },
+  "0e9cc8084b2c815a131db3c9": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000085",
+      "customer_id": "CUST-138",
+      "origin": "Riyadh",
+      "destination": "Mumbai",
+      "weight_kg": 4719.0,
+      "volume_cbm": 26.36,
+      "quantity": 74,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-21",
+      "delivery_date": "2026-03-25"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "390859ee5e14fd475a526d41": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000086",
+      "customer_id": "CUST-362",
+      "origin": "Doha",
+      "destination": "Jebel Ali",
+      "weight_kg": 2300.0,
+      "volume_cbm": 6.68,
+      "quantity": 7,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-08",
+      "delivery_date": "2026-03-11"
+    },
+    "reasoning": "All required fields are present, values are within allowed bounds, and dates are logically ordered. No corrections needed."
+  },
+  "38c8ccf303e8158895b70d27": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000087",
+      "customer_id": "CUST-691",
+      "origin": "Delhi",
+      "destination": "Jeddah",
+      "weight_kg": 2827.0,
+      "volume_cbm": 32.65,
+      "quantity": 68,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-02",
+      "delivery_date": "2026-03-04"
+    },
+    "reasoning": "All required fields are present, correctly typed, and within allowed bounds. No corrections or escalations are needed."
+  },
+  "8465af7a9c98da116fd9d205": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000088",
+      "customer_id": "CUST-853",
+      "origin": "Riyadh",
+      "destination": "Abu Dhabi",
+      "weight_kg": 1662.0,
+      "volume_cbm": 27.21,
+      "quantity": 64,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-22",
+      "delivery_date": "2026-03-24"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "9e41a75e1772082e4064b5f3": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000089",
+      "customer_id": "CUST-327",
+      "origin": "Dubai",
+      "destination": "Karachi",
+      "weight_kg": 2957.0,
+      "volume_cbm": 46.76,
+      "quantity": 57,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-06",
+      "delivery_date": "2026-03-11"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "08211a312b182ac5c3e7471d": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000090",
+      "customer_id": "CUST-634",
+      "origin": "Karachi",
+      "destination": "Muscat",
+      "weight_kg": 1425.0,
+      "volume_cbm": 34.25,
+      "quantity": 82,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-10",
+      "delivery_date": "2026-03-13"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "c4fa5466753f0c725cb581b9": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000091",
+      "customer_id": "CUST-645",
+      "origin": "Muscat",
+      "destination": "Jeddah",
+      "weight_kg": 2354.0,
+      "volume_cbm": 28.7,
+      "quantity": 62,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-05",
+      "delivery_date": "2026-03-10"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are logically ordered. No corrections needed."
+  },
+  "c1552e447d369f5cf20021ec": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000092",
+      "customer_id": "CUST-808",
+      "origin": "Chennai",
+      "destination": "Muscat",
+      "weight_kg": 2819.0,
+      "volume_cbm": 38.74,
+      "quantity": 20,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-10",
+      "delivery_date": "2026-03-12"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "6a66a56a2e5d11a16fc9c11a": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000093",
+      "customer_id": "CUST-436",
+      "origin": "Doha",
+      "destination": "Chennai",
+      "weight_kg": 3766.0,
+      "volume_cbm": 48.46,
+      "quantity": 25,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-10",
+      "delivery_date": "2026-03-15"
+    },
+    "reasoning": "All required fields are present, correctly typed, and within the specified bounds. No corrections or escalations are needed."
+  },
+  "0dd3ad54337a48c8c1e69286": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000094",
+      "customer_id": "CUST-645",
+      "origin": "Riyadh",
+      "destination": "Dubai",
+      "weight_kg": 4945.0,
+      "volume_cbm": 39.62,
+      "quantity": 33,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-01",
+      "delivery_date": "2026-03-03"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "2a4a8f3f95c1069457be7397": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000095",
+      "customer_id": "CUST-537",
+      "origin": "Jeddah",
+      "destination": "Mumbai",
+      "weight_kg": 2613.0,
+      "volume_cbm": 3.49,
+      "quantity": 71,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-17",
+      "delivery_date": "2026-03-18"
+    },
+    "reasoning": "All required fields are present, values are within allowed ranges, city names match canonical list, cargo_type is valid, and dates are in correct order. No corrections needed."
+  },
+  "5942ab35f69cd70d640756fe": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000096",
+      "customer_id": "CUST-274",
+      "origin": "Jeddah",
+      "destination": "Mumbai",
+      "weight_kg": 1963.0,
+      "volume_cbm": 9.48,
+      "quantity": 43,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-12",
+      "delivery_date": "2026-03-16"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "0f86dce56b8aaa7cdf2e6e87": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000097",
+      "customer_id": "CUST-264",
+      "origin": "Jebel Ali",
+      "destination": "Jeddah",
+      "weight_kg": 3166.0,
+      "volume_cbm": 18.81,
+      "quantity": 68,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-04",
+      "delivery_date": "2026-03-06"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "57b2bd7efce05e3df445d486": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000098",
+      "customer_id": "CUST-983",
+      "origin": "Jebel Ali",
+      "destination": "Muscat",
+      "weight_kg": 137.0,
+      "volume_cbm": 9.36,
+      "quantity": 88,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-15",
+      "delivery_date": "2026-03-18"
+    },
+    "reasoning": "All required fields are present, values are within allowed ranges, city names match canonical list, cargo_type is valid, and dates are in correct order."
+  },
+  "a72e003c5670cf2462374788": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000099",
+      "customer_id": "CUST-686",
+      "origin": "Chennai",
+      "destination": "Delhi",
+      "weight_kg": 2031.0,
+      "volume_cbm": 23.4,
+      "quantity": 48,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-25",
+      "delivery_date": "2026-03-29"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "e7fef5a78b4a440a6606edd7": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000100",
+      "customer_id": "CUST-240",
+      "origin": "Doha",
+      "destination": "Delhi",
+      "weight_kg": 2863.0,
+      "volume_cbm": 25.36,
+      "quantity": 40,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-01",
+      "delivery_date": "2026-03-03"
+    },
+    "reasoning": "All required fields are present, correctly typed, within bounds, and dates are in proper order. No corrections needed."
+  },
+  "8feafe846348635bb346fc5f": {
+    "decision": "auto_fix",
+    "fixed_values": {
+      "shipment_id": "SHP-000010",
+      "customer_id": "CUST-948",
+      "origin": "Muscat",
+      "destination": "Jebel Ali",
+      "weight_kg": 4742.0,
+      "volume_cbm": 26.97,
+      "quantity": 58,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-05",
+      "delivery_date": "2026-03-15"
+    },
+    "reasoning": "The record contains an ambiguous pickup_date raw value '05/03/2026'. By evaluating both interpretations against the delivery_date, the interpretation 2026-03-05 satisfies delivery_date >= pickup_date. The canonical value is therefore 2026-03-05, which matches the already provided value. No other fields require changes, so the record is auto\u2011fixed with no additional field modifications."
+  },
+  "bd37452b9e525b42de99db34": {
+    "decision": "auto_fix",
+    "fixed_values": {
+      "shipment_id": "SHP-000013",
+      "customer_id": "CUST-252",
+      "origin": "Muscat",
+      "destination": "Mumbai",
+      "weight_kg": 3147.0,
+      "volume_cbm": 47.42,
+      "quantity": 99,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-05",
+      "delivery_date": "2026-03-19"
+    },
+    "reasoning": "The pickup_date field was provided as an ambiguous slash format '05/03/2026'. By interpreting it as 5 March 2026, the delivery_date (2026-03-19) remains after the pickup_date, satisfying the date order requirement. No other fields require correction. Thus the record can be safely auto\u2011fixed by normalizing the pickup_date to the ISO format."
+  },
+  "b51b833052fdf469e34dc678": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000017",
+      "customer_id": "CUST-796",
+      "origin": "Karachi",
+      "destination": "Doha",
+      "weight_kg": 369.0,
+      "volume_cbm": 27.18,
+      "quantity": 79,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-30",
+      "delivery_date": "2026-04-03"
+    },
+    "reasoning": "All required fields are present, values are within allowed bounds, and canonical types match the schema. No corrections or escalations are needed."
+  },
+  "a0695bd652bdef430efadf3e": {
+    "decision": "auto_fix",
+    "fixed_values": {
+      "shipment_id": "SHP-000021",
+      "customer_id": "CUST-874",
+      "origin": "Abu Dhabi",
+      "destination": "Chennai",
+      "weight_kg": 3888.0,
+      "volume_cbm": 41.81,
+      "quantity": 15,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-11",
+      "delivery_date": "2026-03-14"
+    },
+    "reasoning": "All required fields are present and within allowed bounds. The pickup_date raw value \"11/03/2026\" is ambiguous, but the parsed value \"2026-03-11\" is consistent with the delivery_date \"2026-03-14\" (delivery after pickup). Therefore the ambiguity can be resolved safely, and no changes to canonical values are needed."
+  },
+  "1e7464cec3078beae05dd842": {
+    "decision": "auto_fix",
+    "fixed_values": {
+      "shipment_id": "SHP-000022",
+      "customer_id": "CUST-859",
+      "origin": "Karachi",
+      "destination": "Abu Dhabi",
+      "weight_kg": 2613.0,
+      "volume_cbm": 31.22,
+      "quantity": 17,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-05",
+      "delivery_date": "2026-03-05"
+    },
+    "reasoning": "The pickup_date raw value '05/03/2026' is ambiguous. Comparing both interpretations against the delivery_date (2026-03-05) shows that interpreting it as 2026-03-05 (5 March 2026) satisfies the rule that delivery_date is not before pickup_date. Therefore the date is safely normalized to '2026-03-05'."
+  },
+  "8ee5e255435e599ea12fb9f5": {
+    "decision": "flag",
+    "fixed_values": {
+      "shipment_id": "SHP-000023",
+      "customer_id": "CUST-318",
+      "origin": "Riyadh",
+      "destination": "Dubai",
+      "weight_kg": 2583.0,
+      "volume_cbm": 43.57,
+      "quantity": 95,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-05",
+      "delivery_date": "2026-03-21"
+    },
+    "reasoning": "Groq API error fallback: 1 validation error for ResolutionOutput\nfixed_values.pickup_date\n  Input should be a valid string [type=string_type, input_value={'raw': '2026-03-05'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type"
+  },
+  "b33cf669d2dfdde1b58b810b": {
+    "decision": "auto_fix",
+    "fixed_values": {
+      "shipment_id": "SHP-000030",
+      "customer_id": "CUST-990",
+      "origin": "Jebel Ali",
+      "destination": "Dubai",
+      "weight_kg": 4020.0,
+      "volume_cbm": 22.41,
+      "quantity": 76,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-06",
+      "delivery_date": "2026-03-09"
+    },
+    "reasoning": "The pickup_date field was provided as the ambiguous string \"06/03/2026\" with a confidence of 0.5. By evaluating both possible interpretations (2026-03-06 and 2026-06-03) against the delivery_date (2026-03-09), the interpretation that preserves a logical date order (delivery_date >= pickup_date) is 2026-03-06. This normalization is safe and conforms to the canonical date format, so the record is auto\u2011fixed with the corrected pickup_date."
+  },
+  "3a7eadf68a8083fc4baa2e75": {
+    "decision": "flag",
+    "fixed_values": {
+      "shipment_id": "SHP-000034",
+      "customer_id": "CUST-778",
+      "origin": "Mumbai",
+      "destination": "Sharjah",
+      "weight_kg": 4374.0,
+      "volume_cbm": 27.63,
+      "quantity": 13,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-03",
+      "delivery_date": "2026-03-04"
+    },
+    "reasoning": "The weight field is provided in pounds (lbs) and has been converted to kilograms, but the conversion is not guaranteed to be accurate (confidence 0.4). According to the validation rules, non\u2011kg units trigger a unit_mismatch flag, so the record must be escalated to a human reviewer. No automatic fixes are applied."
+  },
+  "8ed0af46504595c69ed87483": {
+    "decision": "auto_fix",
+    "fixed_values": {
+      "shipment_id": "SHP-000043",
+      "customer_id": "CUST-903",
+      "origin": "Sharjah",
+      "destination": "Muscat",
+      "weight_kg": 4328.0,
+      "volume_cbm": 39.62,
+      "quantity": 82,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-05",
+      "delivery_date": "2026-03-29"
+    },
+    "reasoning": "The pickup_date raw value '05/03/2026' is ambiguous. Interpreting it as 2026-05-03 would make delivery_date (2026-03-29) earlier than pickup, violating date order. Interpreting it as 2026-03-05 satisfies the correct chronological order, so the date is auto\u2011fixed to the ISO format '2026-03-05'. All other fields are valid and within bounds."
+  },
+  "e9aacf59ca08fa0a081ffd1c": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000049",
+      "customer_id": "CUST-207",
+      "origin": "Delhi",
+      "destination": "Doha",
+      "weight_kg": 3849.0,
+      "volume_cbm": 26.89,
+      "quantity": 87,
+      "cargo_type": "perishable",
+      "pickup_date": "2026-03-19",
+      "delivery_date": "2026-03-21"
+    },
+    "reasoning": "All required fields are present, values are within allowed bounds, and canonical types match the schema. No corrections needed."
+  },
+  "aff021ef70a6c7315e0b99f4": {
+    "decision": "auto_fix",
+    "fixed_values": {
+      "shipment_id": "SHP-000050",
+      "customer_id": "CUST-724",
+      "origin": "Jebel Ali",
+      "destination": "Abu Dhabi",
+      "weight_kg": 3142.0,
+      "volume_cbm": 29.89,
+      "quantity": 27,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-05",
+      "delivery_date": "2026-03-31"
+    },
+    "reasoning": "The pickup_date raw value '05/03/2026' is ambiguous. Comparing both interpretations against the delivery_date (2026-03-31) shows that interpreting it as 2026-03-05 satisfies the rule that delivery_date must be on or after pickup_date. Therefore the date is safely normalized to '2026-03-05'."
+  },
+  "13875613c6ed8803666011a4": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000052",
+      "customer_id": "CUST-994",
+      "origin": "Jeddah",
+      "destination": "Dubai",
+      "weight_kg": 1795.0,
+      "volume_cbm": 17.36,
+      "quantity": 61,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-18",
+      "delivery_date": "2026-03-19"
+    },
+    "reasoning": "All required fields are present, values are within allowed bounds, and canonical forms match the schema. No corrections or escalations are needed."
+  },
+  "423a87e7469e41b1c1fd5ea8": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000058",
+      "customer_id": "CUST-126",
+      "origin": "Doha",
+      "destination": "Muscat",
+      "weight_kg": 148.0,
+      "volume_cbm": 10.56,
+      "quantity": 80,
+      "cargo_type": "hazardous",
+      "pickup_date": "2026-03-09",
+      "delivery_date": "2026-03-14"
+    },
+    "reasoning": "All required fields are present, values are within specified bounds, and the ambiguous pickup_date has been resolved to a valid date that precedes the delivery_date. No corrections are needed."
+  },
+  "576fad4001245d733c322f2a": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000072",
+      "customer_id": "CUST-301",
+      "origin": "Sharjah",
+      "destination": "Dubai",
+      "weight_kg": 3335.0,
+      "volume_cbm": 8.24,
+      "quantity": 4,
+      "cargo_type": "fragile",
+      "pickup_date": "2026-03-01",
+      "delivery_date": "2026-03-03"
+    },
+    "reasoning": "All fields are present, correctly typed, and within allowed bounds. The cargo_type value \"fragile\" matches the allowed enum, and city names are canonical. No corrections or escalations are needed."
+  },
+  "9749c90b0d3ed29c1186eab9": {
+    "decision": "accept",
+    "fixed_values": {
+      "shipment_id": "SHP-000082",
+      "customer_id": "CUST-611",
+      "origin": "Doha",
+      "destination": "Karachi",
+      "weight_kg": 146.0,
+      "volume_cbm": 4.99,
+      "quantity": 90,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-11",
+      "delivery_date": "2026-03-13"
+    },
+    "reasoning": "All required fields are present, values are within allowed bounds, and canonical city names and cargo_type are valid. No corrections needed."
+  },
+  "03929f66ea0de10aa1d860b1": {
+    "decision": "auto_fix",
+    "fixed_values": {
+      "shipment_id": "SHP-000099",
+      "customer_id": "CUST-836",
+      "origin": "Chennai",
+      "destination": "Abu Dhabi",
+      "weight_kg": 4604.0,
+      "volume_cbm": 24.99,
+      "quantity": 78,
+      "cargo_type": "general",
+      "pickup_date": "2026-03-05",
+      "delivery_date": "2026-03-25"
+    },
+    "reasoning": "The pickup_date raw value '05/03/2026' is ambiguous. By comparing both possible interpretations against the delivery_date, the interpretation 2026-03-05 ensures delivery_date (2026-03-25) is after pickup_date, satisfying the date order rule. No other fields require correction. Thus the record is auto\u2011fixed with the pickup_date normalized to '2026-03-05'."
+  }
+}

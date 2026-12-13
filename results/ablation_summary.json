@@ -1,0 +1,70 @@
+{
+  "noise10": {
+    "dataset": "noise10",
+    "total": 100,
+    "rules_only": {
+      "accuracy_pct": 100.0,
+      "needless_flags": 0,
+      "unsafe_accepts": 0,
+      "wrong_autofixes": 0,
+      "llm_calls": 0
+    },
+    "hybrid": {
+      "accuracy_pct": 100.0,
+      "needless_flags": 0,
+      "unsafe_accepts": 0,
+      "wrong_autofixes": 0,
+      "llm_calls": 0,
+      "escalation_pct": 0.0,
+      "avg_latency_ms": 0.11
+    }
+  },
+  "noise30": {
+    "dataset": "noise30",
+    "total": 100,
+    "rules_only": {
+      "accuracy_pct": 90.0,
+      "needless_flags": 10,
+      "unsafe_accepts": 0,
+      "wrong_autofixes": 0,
+      "llm_calls": 0
+    },
+    "hybrid": {
+      "accuracy_pct": 94.0,
+      "needless_flags": 0,
+      "unsafe_accepts": 0,
+      "wrong_autofixes": 0,
+      "llm_calls": 10,
+      "escalation_pct": 10.0,
+      "avg_latency_ms": 0.14
+    },
+    "llm_only": {
+      "accuracy_pct": 79.0,
+      "needless_flags": 1,
+      "unsafe_accepts": 0,
+      "wrong_autofixes": 0,
+      "llm_calls": 100,
+      "avg_latency_ms": 9385.51
+    }
+  },
+  "noise50": {
+    "dataset": "noise50",
+    "total": 100,
+    "rules_only": {
+      "accuracy_pct": 85.0,
+      "needless_flags": 15,
+      "unsafe_accepts": 0,
+      "wrong_autofixes": 0,
+      "llm_calls": 0
+    },
+    "hybrid": {
+      "accuracy_pct": 93.0,
+      "needless_flags": 1,
+      "unsafe_accepts": 0,
+      "wrong_autofixes": 0,
+      "llm_calls": 16,
+      "escalation_pct": 16.0,
+      "avg_latency_ms": 2490.14
+    }
+  }
+}

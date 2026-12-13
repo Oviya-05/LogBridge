@@ -1,0 +1,92 @@
+[
+  {
+    "record_id": "R0017",
+    "error_type": "invalid_enum",
+    "expected": "auto_fix",
+    "predicted": "accept",
+    "tier": "tier2_llm",
+    "reasons": [
+      "All required fields are present, values are within defined numeric bounds, cities match canonical list, cargo_type is a valid enum value, and delivery_date is after pickup_date. No issues detected."
+    ]
+  },
+  {
+    "record_id": "R0022",
+    "error_type": "ambiguous_date",
+    "expected": "auto_fix",
+    "predicted": "accept",
+    "tier": "tier2_llm",
+    "reasons": [
+      "All required fields are present, values conform to schema bounds, cities are canonical, cargo_type is valid, dates are consistent (pickup and delivery both 2026-03-05). No errors requiring auto\u2011fix, flag, or reject."
+    ]
+  },
+  {
+    "record_id": "R0023",
+    "error_type": "ambiguous_date",
+    "expected": "auto_fix",
+    "predicted": "accept",
+    "tier": "tier2_llm",
+    "reasons": [
+      "All required fields are present, city names match canonical list, cargo_type is valid, numeric values are within allowed bounds, and dates are consistent (pickup 2026-03-05, delivery 2026-03-21). No issues requiring auto\u2011fix, flagging, or rejection."
+    ]
+  },
+  {
+    "record_id": "R0030",
+    "error_type": "date_format",
+    "expected": "auto_fix",
+    "predicted": "accept",
+    "tier": "tier2_llm",
+    "reasons": [
+      "All required fields are present, values are within allowed ranges, cities match canonical names, cargo_type is valid, and dates are consistent (pickup 2026-03-06 precedes delivery 2026-03-09). No corrections needed."
+    ]
+  },
+  {
+    "record_id": "R0049",
+    "error_type": "invalid_enum",
+    "expected": "auto_fix",
+    "predicted": "accept",
+    "tier": "tier2_llm",
+    "reasons": [
+      "All required fields are present, values are within defined numeric bounds, cities match canonical list, cargo_type matches allowed enum, and delivery_date is after pickup_date. No errors detected."
+    ]
+  },
+  {
+    "record_id": "R0052",
+    "error_type": "invalid_enum",
+    "expected": "auto_fix",
+    "predicted": "accept",
+    "tier": "tier2_llm",
+    "reasons": [
+      "All required fields are present, values conform to schema bounds, cities are canonical, cargo_type matches allowed enum, and delivery_date follows pickup_date. No issues detected."
+    ]
+  },
+  {
+    "record_id": "R0058",
+    "error_type": "date_format",
+    "expected": "auto_fix",
+    "predicted": "accept",
+    "tier": "tier2_llm",
+    "reasons": [
+      "All required canonical fields are present and valid. Cities 'Doha' and 'Muscat' are canonical. Numeric values weight_kg 148.0, volume_cbm 10.56, quantity 80 are within allowed bounds. cargo_type 'hazardous' is an allowed enum. pickup_date interpreted as 2026-03-09 (consistent with delivery_date 2026-03-14) resolves the ambiguity, so no correction needed. No errors requiring auto\u2011fix, flag, or reject."
+    ]
+  },
+  {
+    "record_id": "R0072",
+    "error_type": "invalid_enum",
+    "expected": "auto_fix",
+    "predicted": "accept",
+    "tier": "tier2_llm",
+    "reasons": [
+      "All required fields are present, values are within defined numeric bounds, cities match canonical list, cargo_type matches allowed enum, and dates are in correct order. No issues requiring auto\u2011fix, flagging, or rejection."
+    ]
+  },
+  {
+    "record_id": "R0082",
+    "error_type": "invalid_enum",
+    "expected": "auto_fix",
+    "predicted": "accept",
+    "tier": "tier2_llm",
+    "reasons": [
+      "All required canonical fields are present, values are within numeric bounds, cities match allowed list, cargo_type matches allowed enum, dates are valid and in correct order. No errors requiring auto\u2011fix, flag, or reject."
+    ]
+  }
+]

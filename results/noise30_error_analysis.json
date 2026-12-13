@@ -1,0 +1,62 @@
+[
+  {
+    "record_id": "R0001",
+    "error_type": "invalid_enum",
+    "expected": "auto_fix",
+    "predicted": "accept",
+    "tier": "tier2_llm",
+    "reasons": [
+      "All required fields are present, values are within defined numeric bounds, cities match canonical list, cargo_type correctly normalized to 'fragile', and delivery_date is after pickup_date. No errors requiring auto\u2011fix, flag, or reject."
+    ]
+  },
+  {
+    "record_id": "R0003",
+    "error_type": "invalid_enum",
+    "expected": "auto_fix",
+    "predicted": "accept",
+    "tier": "tier2_llm",
+    "reasons": [
+      "All required fields are present, values are within defined numeric bounds, cities match canonical list, cargo_type matches allowed enum, and delivery_date is after pickup_date. No issues requiring auto-fix, flag, or reject."
+    ]
+  },
+  {
+    "record_id": "R0021",
+    "error_type": "invalid_enum",
+    "expected": "auto_fix",
+    "predicted": "accept",
+    "tier": "tier2_llm",
+    "reasons": [
+      "All required fields are present, values are within numeric bounds, cities match canonical list, cargo_type is a valid enum, and dates are in correct order. No errors detected, so the record is accepted."
+    ]
+  },
+  {
+    "record_id": "R0069",
+    "error_type": "invalid_enum",
+    "expected": "auto_fix",
+    "predicted": "accept",
+    "tier": "tier2_llm",
+    "reasons": [
+      "All required fields are present and valid. Cities are canonical, numeric values are within bounds, dates are in correct order, and cargo_type matches an allowed enum ('perishable'). No errors requiring auto\u2011fix, flag, or reject are detected."
+    ]
+  },
+  {
+    "record_id": "R0073",
+    "error_type": "invalid_enum",
+    "expected": "auto_fix",
+    "predicted": "accept",
+    "tier": "tier2_llm",
+    "reasons": [
+      "All required canonical fields are present, city names match allowed list, numeric values are within bounds, dates are correctly ordered, and cargo_type is normalized to the allowed enum 'general'. No errors requiring auto\u2011fix, flagging, or rejection were detected."
+    ]
+  },
+  {
+    "record_id": "R0087",
+    "error_type": "invalid_enum",
+    "expected": "auto_fix",
+    "predicted": "accept",
+    "tier": "tier2_llm",
+    "reasons": [
+      "All required fields are present, values are within numeric bounds, cities match canonical list, cargo_type matches allowed enum, dates are valid and in correct order. No issues detected."
+    ]
+  }
+]
